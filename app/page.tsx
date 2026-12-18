@@ -608,7 +608,30 @@ export default function HomePage() {
 
           {/* FOOTER */}
           <footer className="border-t border-[var(--border-subtle)] pt-4 pb-2 text-[11px] text-[var(--text-muted)] flex flex-wrap gap-3 justify-between">
-            <span>{t("home.footer.copyright", "© 2025 AI Productivity Hub — aiprod.app — Owner: AlphaSynth AI")}</span>
+            <span>
+              {(() => {
+                const copyright = t("home.footer.copyright", "© 2025 AI Productivity Hub — aiprod.app — Owner: ARGEER Technologies");
+                const brand = "ARGEER Technologies";
+                const position = copyright.lastIndexOf(brand);
+
+                if (position === -1) return copyright;
+
+                return (
+                  <>
+                    {copyright.slice(0, position)}
+                    <a
+                      href="https://argeer.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-[var(--text-main)]"
+                    >
+                      {brand}
+                    </a>
+                    {copyright.slice(position + brand.length)}
+                  </>
+                );
+              })()}
+            </span>
 
             <div className="flex gap-3">
               <Link href="/changelog" className="hover:text-[var(--text-main)]">
